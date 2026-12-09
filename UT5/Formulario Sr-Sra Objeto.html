@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Controlando elementos de un formulario</title>
+    <meta charset="utf-8">
+    <style type="text/css">
+        body {
+            margin-left: 30px;
+            font-family: sans-serif;
+        }
+
+        h4 {
+            margin: 0;
+        }
+
+        div {
+            float: left;
+        }
+
+        .estiloForm,
+        #encuadraImagen,
+        #datos {
+            background-color: #f3f3f3;
+            border: solid 2px black;
+            margin-left: 10px;
+            width: 300px;
+        }
+
+        .estiloForm {
+            width: 330px;
+            padding: 10px;
+        }
+
+        #datos {
+            margin-top: 20px;
+            height: 226px;
+            padding: 10px;
+        }
+
+        #encuadraImagen {
+            width: 100px;
+            height: 100px;
+            text-align: center;
+        }
+
+        .estiloForm label {
+            display: block;
+            width: 120px;
+            float: left;
+            text-align: right;
+            margin-bottom: 35px;
+            padding-right: 20px;
+        }
+
+        br {
+            clear: left;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            margin: 25px 5px 10px 5px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h2>Controlando Elementos</h2>
+    <h3>Examen JavaScript</h3>
+    <div class="estiloForm">
+        <form name="formularioContacto">
+            <label>Tratamiento</label>
+            <input type="radio" name="tratamiento" value="Sr." />Sr.
+            <input type="radio" name="tratamiento" value="Sra." />Sra.<br />
+            <label>Nombre</label><input id="nombre" name="nombre" type="text" /><br />
+            <label>Apellidos</label><input id="apellidos" name="apellidos" type="text" /><br />
+            <label>Direccion</label><input id="direccion1" name="direccion1" type="text" /><br />
+            <label>Ciudad</label><select>
+                <option value="">Elija opcion</option>
+                <option value="Madrid">Madrid (ES)</option>
+                <option value="Berlin">Berlin (D)</option>
+                <option value="Paris">Paris (F)</option>
+            </select><br />
+            <label>Preferencias</label><input name="Libros" id='libros' type="checkbox" value='Libros' />Libros
+            <input name="Peliculas" id='peliculas' type="checkbox" value='Peliculas' />Peliculas
+            <input type="button" value="Enviar" onclick="mostrarDatos(document.getElementsByTagName('input'),
+                                                                document.getElementById('nombre'),
+                                                                document.getElementById('apellidos'),
+                                                                document.getElementById('direccion1'),
+                                                                document.getElementsByTagName('select')[0],
+                                                                document.getElementsByTagName('input'))" /> <input
+                type="reset" value="Cancelar" />
+    </div>
+    <div style="float:left;">
+        <div id="encuadraImagen"><img id='rostro' src='' alt="?"></div><br />
+        <div id="datos" style="float:left;">
+            <h4> Datos introducidos: </h4><textarea id='datosfinales' cols='35' rows='12'></textarea>
+        </div>
+        </form>
+    </div>
+
+    <script>
+        class Persona {
+            constructor(tratamiento, nombre, apellidos, direccion, ciudad, preferencias) {
+                this.tratamiento = tratamiento;
+                this.nombre = nombre;
+                this.apellidos = apellidos;
+                this.direccion = direccion;
+                this.ciudad = ciudad;
+                this.preferencias = preferencias;
+            }
+
+        }
+        function mostrarDatos(tratamiento, nombre, apellidos, direccion, ciudad, preferencias) {
+            let pantalla = "";
+            let mostrarTexto = document.getElementById('datosfinales');
+            let mostrarImagen = document.getElementsByTagName('img');
+            let imagenes = ["../UT5/img/sr.jpg", "../UT5/img/sra.jpg"];
+            let preferenciaSeleccionada = "";
+            let ciudadSeleccionada = "";
+
+            switch (ciudad.value) {
+                case "Madrid":
+                    ciudadSeleccionada = "Madrid";
+                    break;
+                case "Berlin":
+                    ciudadSeleccionada = "Berlin";
+                    break;
+                case "Paris":
+                    ciudadSeleccionada = "Paris";
+                    break;
+            }
+
+            for (let i = 0; i < 2; i++) {
+                if (tratamiento[i].checked) {
+                    mostrarImagen[0].src = imagenes[i];
+                }
+            }
+
+            for (let j = 5; j < 7; j++) {
+                if (preferencias[j].checked) {
+                    preferenciaSeleccionada += preferencias[j].value + "   ";
+                }
+            }
+
+            if (nombre.value == "" || apellidos.value == "" || direccion.value == "" || ciudadSeleccionada == "" || preferenciaSeleccionada == "") {
+                pantalla = "Debe rellenar los campos";
+            } else {
+                pantalla = "Nombre: \t" + nombre.value + "\n" +
+                    "Apellidos: \t" + apellidos.value + "\n" +
+                    "Dirección: \t" + direccion.value + "\n" +
+                    "Ciudad: \t" + ciudadSeleccionada + "\n" +
+                    "Preferencias: \t" + preferenciaSeleccionada
+            }
+
+            mostrarTexto.innerHTML = pantalla;
+        }
+    </script>
+</body>
+
+</html>
