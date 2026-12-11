@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Determinando el navegador del cliente</title>
+</head>
+<body onload="tiponavegador()">
+    <script>
+
+        //alert("Es Chrome=" + isChrome().toString());
+        //alert("Es firefox o similar=" + isFirefoxSimilar().toString());
+        let tipo="";
+        function tiponavegador(){
+            isChrome();
+            isFirefox();
+            isEdge();
+            switch (tipo){
+                case "Chrome":
+                    alert("El Navegador del cliente es " + tipo);
+                    break;
+                case "Firefox":
+                    alert("El Navegador del cliente es " + tipo);
+                    break;
+                case "Edge":
+                    alert("El Navegador del cliente es " + tipo);
+            }
+        }
+
+        function isChrome(){
+            if(navigator.userAgent.toLowerCase().indexOf("safari") >= 0 && navigator.userAgent.toLowerCase().indexOf("chrome") >= 0)
+                tipo="Chrome";
+        }
+        function isFirefox(){
+ 
+            if(navigator.userAgent.toLowerCase().indexOf("firefox") >= 0)
+                tipo="Firefox";
+        }
+        function isEdge(){
+            if (navigator.userAgent.toLowerCase().indexOf("safari") >= 0 && navigator.userAgent.toLowerCase().indexOf("chrome") >= 0 && navigator.userAgent.toLowerCase().indexOf("edg") >= 0)
+            tipo="Edge";
+        }
+
+    </script>
+    
+</body>
+</html>
