@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrusel con timer</title>
+</head>
+<body>
+    <form name="f1">
+    <img name='f' src='' width='500' height='300' ><br><br>
+    </form>
+    <script>
+        document.getElementsByName("f")[0].src='GALERÍA-DE-FOTOS/1.jpg'
+        let control=setInterval(asignandofoto,2000);
+        let contador=1;
+        function asignandofoto(){
+            if (contador==10){
+                contador=1;
+                document.getElementsByName("f")[0].src='GALERÍA-DE-FOTOS/' + contador + '.jpg';
+            }else{
+            contador=contador + 1;
+            document.getElementsByName("f")[0].src='GALERÍA-DE-FOTOS/' + contador + '.jpg';
+            }
+        }
+    </script>
+</body>
+</html>
