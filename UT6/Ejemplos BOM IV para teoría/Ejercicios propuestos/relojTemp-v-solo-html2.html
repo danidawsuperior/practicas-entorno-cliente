@@ -40,5 +40,15 @@
         <input type="text" name="min" disabled> :
         <input type="text" name="seg" disabled>
     </form>
+    <script>
+        function reloj() {
+            let f = new Date();
+            document.getElementsByTagName("input")[0].value = f.getHours();
+            document.getElementsByTagName("input")[1].value = f.getMinutes();
+            document.getElementsByTagName("input")[2].value = f.getSeconds();
+        }
+        reloj();
+        window.setInterval(reloj, 1000);
+    </script>
 </body>
 </html>

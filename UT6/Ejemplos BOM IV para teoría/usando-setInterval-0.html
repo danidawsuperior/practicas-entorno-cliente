@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usando-setInterval-0</title>
+</head>
+<body>
+    <input type="text" id="contador"><br><br>
+    <input type="button" value="INICIAR" onclick="contando();"><br><br>
+    <label for="">Cancelar:</label><input type="button" value="Cancelar" onclick="cancelando();">
+    <script>
+        let tiempo;
+        document.getElementById("contador").value=0;
+        function contando(){
+            tiempo=window.setInterval(acontar,1000);
+        }
+        function acontar(){
+            document.getElementById("contador").value=parseInt(document.getElementById("contador").value) + 1;
+        }
+        function cancelando(){
+            window.clearInterval(tiempo);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Contador Regresivo</title>
+</head>
+
+<body onload="ConteoRegresivo()">
+    <div id="contenedor">
+        <img src="icono-tetuan.jpg">
+        <h2>Faltan:</h2>
+        <div id="contador"></div>
+        <h4><i>¡Para que empiece el Periodo de FCT de 2024!</i></h4>
+        <div class="bottom">
+            <hr>
+            <p>Como hacer un conteo regresivo en HTML5, CSS3 y Javascript</p>
+            <p>Ejercicio correspondiente a la segunda evaluación en el IES. Tetuan</p>
+        </div>
+    </div>
+    <script>
+        let oscilador=0;
+
+        function ConteoRegresivo() {
+            let fecha = new Date('2026', '12', '28', '09', '00', '00')
+            let hoy = new Date();
+
+            if (fecha > hoy) {
+                cuentaatras();
+            } else {
+                document.getElementById('contador').innerHTML = '¡¡EL EVENTO YA HA TENIDO LUGAR!!';
+            }
+        }
+        function cuentaatras() {
+            oscilador = setInterval(tiempodescuento, 1000);
+        }
+    </script>
+</body>
+
+</html>
